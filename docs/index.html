@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +8,32 @@
       name="description"
       content="Local-first Windows focus guard, activity telemetry, dev port manager, and workspace launcher built with Rust and Tauri v2."
     />
+    <meta name="theme-color" content="#141415" id="meta-theme-color" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("pulsedock_site_theme");
+        } catch (e) {}
+        var theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#141415");
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -31,15 +51,26 @@
         <nav class="nav" aria-label="Primary">
           <a href="#features" class="nav-link">Features</a>
           <a href="#guide" class="nav-link">Guide</a>
+          <a href="#about" class="nav-link">About</a>
           <a href="https://github.com/vupham2k7/pulse-dock" class="nav-link">GitHub</a>
         </nav>
 
-        <a
-          href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe"
-          class="btn btn-primary btn-sm"
-        >
-          Download
-        </a>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-sm theme-btn"
+            aria-label="Switch color theme"
+          >
+            Light
+          </button>
+          <a
+            href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe"
+            class="btn btn-primary btn-sm"
+          >
+            Download
+          </a>
+        </div>
       </div>
     </header>
 
@@ -76,15 +107,47 @@
           <div class="preview-wrap">
             <div class="preview-bar">
               <div class="seg" role="tablist" aria-label="Application views">
-                <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-src="assets/screen-focus.png" data-alt="PulseDock Focus view">Focus</button>
-                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-src="assets/screen-telemetry.png" data-alt="PulseDock Telemetry view">Telemetry</button>
-                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-src="assets/screen-ports.png" data-alt="PulseDock Ports view">Ports</button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  class="seg-btn active"
+                  data-dark="assets/screen-focus.png"
+                  data-light="assets/screen-focus-light.png"
+                  data-alt="PulseDock Focus view"
+                >
+                  Focus
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="seg-btn"
+                  data-dark="assets/screen-telemetry.png"
+                  data-light="assets/screen-telemetry-light.png"
+                  data-alt="PulseDock Telemetry view"
+                >
+                  Telemetry
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="seg-btn"
+                  data-dark="assets/screen-ports.png"
+                  data-light="assets/screen-ports-light.png"
+                  data-alt="PulseDock Ports view"
+                >
+                  Ports
+                </button>
               </div>
             </div>
             <div class="preview-frame">
               <img
                 id="preview-img"
                 src="assets/screen-focus.png"
+                data-dark="assets/screen-focus.png"
+                data-light="assets/screen-focus-light.png"
                 alt="PulseDock Focus view"
                 width="1920"
                 height="1280"
@@ -105,7 +168,10 @@
             </div>
             <div class="feature-media">
               <img
+                class="theme-shot"
                 src="assets/screen-telemetry.png"
+                data-dark="assets/screen-telemetry.png"
+                data-light="assets/screen-telemetry-light.png"
                 alt="PulseDock Telemetry view showing deep work score and top applications"
                 width="1920"
                 height="1280"
@@ -123,7 +189,10 @@
             </div>
             <div class="feature-media">
               <img
+                class="theme-shot"
                 src="assets/screen-ports.png"
+                data-dark="assets/screen-ports.png"
+                data-light="assets/screen-ports-light.png"
                 alt="PulseDock Ports view listing active local dev ports"
                 width="1920"
                 height="1280"
@@ -141,7 +210,10 @@
             </div>
             <div class="feature-media widget-media">
               <img
+                class="theme-shot"
                 src="assets/screen-widget.png"
+                data-dark="assets/screen-widget.png"
+                data-light="assets/screen-widget-light.png"
                 alt="PulseDock compact desktop widget"
                 width="1040"
                 height="960"
@@ -154,7 +226,7 @@
 
       <section id="guide" class="section">
         <div class="wrap">
-          <h2 class="guide-heading">Quick start</h2>
+          <h2 class="section-heading">Quick start</h2>
           <div class="guide-grid">
             <div class="guide-card">
               <span class="guide-num">01</span>
@@ -187,38 +259,113 @@
           </div>
         </div>
       </section>
+
+      <section id="about" class="section">
+        <div class="wrap">
+          <h2 class="section-heading">Why I built this</h2>
+          <div class="story-grid">
+            <div class="story-card">
+              <p class="story-text">
+                Every focus workflow on Windows felt fragmented: one heavy timer app for sessions, a cloud-based tracker uploading window titles somewhere else, and a terminal running netstat whenever a dev server hung on port 3000 or 5173.
+              </p>
+              <p class="story-text">
+                PulseDock puts those three daily tools into one small native app built with Rust and Tauri v2. Window inspection runs directly through Win32 APIs, focus guard minimizes distraction windows on the spot, and every record stays in a local SQLite file on your machine.
+              </p>
+              <div class="stack-list" aria-label="Technology stack">
+                <span class="stack-item">Rust</span>
+                <span class="stack-item">Tauri v2</span>
+                <span class="stack-item">Win32 API</span>
+                <span class="stack-item">SQLite</span>
+                <span class="stack-item">React</span>
+                <span class="stack-item">TypeScript</span>
+              </div>
+            </div>
+
+            <div class="author-card">
+              <div>
+                <h3 class="author-name">Vu Pham</h3>
+                <p class="author-handle">@vupham2k7</p>
+              </div>
+              <p class="author-bio">
+                Building local-first desktop utilities, study tools, and fast Rust-backed interfaces without accounts, cloud lock-in, or bloated runtime overhead.
+              </p>
+              <div class="author-actions">
+                <a href="https://github.com/vupham2k7" class="btn btn-sm">GitHub profile</a>
+                <a href="https://github.com/vupham2k7/pulse-dock/issues" class="btn btn-sm">Open an issue</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
       <div class="wrap footer-inner">
         <div class="footer-meta">
           <span>PulseDock is open source under the MIT License.</span>
-          <span>Built with Rust, Tauri v2, SQLite, and React. Data stays on your machine.</span>
+          <span>Built by Vu Pham (@vupham2k7). Data stays on your machine.</span>
         </div>
         <div class="footer-links">
           <a href="https://github.com/vupham2k7/pulse-dock/releases">Releases</a>
           <a href="https://github.com/vupham2k7/pulse-dock/issues">Issues</a>
           <a href="https://github.com/vupham2k7/pulse-dock/pulls">Pull requests</a>
-          <a href="https://github.com/vupham2k7/pulse-dock">GitHub</a>
+          <a href="https://github.com/vupham2k7">Portfolio</a>
         </div>
       </div>
     </footer>
 
     <script>
-      const buttons = document.querySelectorAll(".seg-btn");
-      const img = document.getElementById("preview-img");
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          buttons.forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById("theme-toggle");
+        var meta = document.getElementById("meta-theme-color");
+        var previewImg = document.getElementById("preview-img");
+        var tabButtons = document.querySelectorAll(".seg-btn");
+        var themeShots = document.querySelectorAll(".theme-shot");
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try {
+            localStorage.setItem("pulsedock_site_theme", theme);
+          } catch (e) {}
+          if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#141415");
+          if (toggle) toggle.textContent = theme === "light" ? "Dark" : "Light";
+
+          themeShots.forEach(function (img) {
+            var next = img.getAttribute(theme === "light" ? "data-light" : "data-dark");
+            if (next) img.setAttribute("src", next);
           });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          img.src = btn.dataset.src;
-          img.alt = btn.dataset.alt;
+
+          var activeBtn = document.querySelector(".seg-btn.active");
+          if (activeBtn && previewImg) {
+            var nextPreview = activeBtn.getAttribute(theme === "light" ? "data-light" : "data-dark");
+            if (nextPreview) previewImg.setAttribute("src", nextPreview);
+          }
+        }
+
+        applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            var current = root.getAttribute("data-theme");
+            applyTheme(current === "light" ? "dark" : "light");
+          });
+        }
+
+        tabButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            tabButtons.forEach(function (b) {
+              b.classList.remove("active");
+              b.setAttribute("aria-selected", "false");
+            });
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+            previewImg.setAttribute("src", btn.getAttribute(theme === "light" ? "data-light" : "data-dark"));
+            previewImg.setAttribute("alt", btn.getAttribute("data-alt"));
+          });
         });
-      });
+      })();
     </script>
   </body>
 </html>
