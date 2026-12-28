@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseDock</title>
+    <meta
+      name="description"
+      content="Local-first Windows focus guard, activity telemetry, dev port manager, and workspace launcher built with Rust and Tauri v2."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </span>
+          <span>PulseDock</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#guide" class="nav-link">Guide</a>
+          <a href="https://github.com/vupham2k7/pulse-dock" class="nav-link">GitHub</a>
+        </nav>
+
+        <a
+          href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe"
+          class="btn btn-primary btn-sm"
+        >
+          Download
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-copy">
+            <h1 class="hero-title">Focus guard, local telemetry, and dev ports for Windows</h1>
+            <p class="hero-desc">
+              PulseDock blocks distracting windows during focus sessions, logs active app time in a local SQLite database, and manages listening localhost ports from one native desktop app.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe"
+                class="btn btn-primary"
+              >
+                Download for Windows
+              </a>
+              <a
+                href="https://github.com/vupham2k7/pulse-dock"
+                class="btn"
+              >
+                Star on GitHub
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span>Windows 10/11 x64</span>
+              <span>v0.1.0</span>
+              <span>MIT License</span>
+              <a href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/pulse-dock.exe">Portable exe</a>
+            </div>
+          </div>
+
+          <div class="preview-wrap">
+            <div class="preview-bar">
+              <div class="seg" role="tablist" aria-label="Application views">
+                <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-src="assets/screen-focus.png" data-alt="PulseDock Focus view">Focus</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-src="assets/screen-telemetry.png" data-alt="PulseDock Telemetry view">Telemetry</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-src="assets/screen-ports.png" data-alt="PulseDock Ports view">Ports</button>
+              </div>
+            </div>
+            <div class="preview-frame">
+              <img
+                id="preview-img"
+                src="assets/screen-focus.png"
+                alt="PulseDock Focus view"
+                width="1920"
+                height="1280"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="wrap">
+          <div class="feature-row">
+            <div>
+              <h2 class="feature-title">Local-only activity telemetry</h2>
+              <p class="feature-desc">
+                Tracks open applications and matched workspaces every second inside a local SQLite database. Tracking pauses automatically after two minutes of idle time, and exports a clean Markdown summary to your clipboard.
+              </p>
+            </div>
+            <div class="feature-media">
+              <img
+                src="assets/screen-telemetry.png"
+                alt="PulseDock Telemetry view showing deep work score and top applications"
+                width="1920"
+                height="1280"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="feature-row reverse">
+            <div>
+              <h2 class="feature-title">Live local dev ports</h2>
+              <p class="feature-desc">
+                Inspects TCP listening ports every four seconds with memory usage and process names. Open any localhost port in your browser or terminate stuck dev servers with protected system process filtering.
+              </p>
+            </div>
+            <div class="feature-media">
+              <img
+                src="assets/screen-ports.png"
+                alt="PulseDock Ports view listing active local dev ports"
+                width="1920"
+                height="1280"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="feature-row">
+            <div>
+              <h2 class="feature-title">Compact desktop widget</h2>
+              <p class="feature-desc">
+                Pin a quiet status window on top of your desk to watch your active focus countdown, top apps, and matched workspaces in real time without switching back to the main app.
+              </p>
+            </div>
+            <div class="feature-media widget-media">
+              <img
+                src="assets/screen-widget.png"
+                alt="PulseDock compact desktop widget"
+                width="1040"
+                height="960"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" class="section">
+        <div class="wrap">
+          <h2 class="guide-heading">Quick start</h2>
+          <div class="guide-grid">
+            <div class="guide-card">
+              <span class="guide-num">01</span>
+              <h3 class="guide-title">Install or run portable</h3>
+              <p class="guide-desc">Run PulseDock_0.1.0_x64-setup.exe for a per-user Windows install, or download pulse-dock.exe directly.</p>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">02</span>
+              <h3 class="guide-title">Capture a workspace</h3>
+              <p class="guide-desc">Arrange your project windows, press Ctrl+Alt+S, pick the windows to include, and save them as a one-click launcher.</p>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">03</span>
+              <h3 class="guide-title">Start Focus Guard</h3>
+              <p class="guide-desc">Pick 25m, 50m, or 90m. Soft mode logs distractions; Hard mode minimizes matching windows automatically.</p>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">04</span>
+              <h3 class="guide-title">Inspect ports and telemetry</h3>
+              <p class="guide-desc">Switch to Telemetry for daily or 7-day breakdowns, and Ports to open or terminate local development servers.</p>
+            </div>
+          </div>
+
+          <div class="shortcuts" aria-label="Keyboard shortcuts">
+            <span class="shortcut-item"><kbd>Ctrl+1</kbd> Focus</span>
+            <span class="shortcut-item"><kbd>Ctrl+2</kbd> Telemetry</span>
+            <span class="shortcut-item"><kbd>Ctrl+3</kbd> Ports</span>
+            <span class="shortcut-item"><kbd>Ctrl+4</kbd> Profiles</span>
+            <span class="shortcut-item"><kbd>Ctrl+Alt+S</kbd> Capture windows</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-meta">
+          <span>PulseDock is open source under the MIT License.</span>
+          <span>Built with Rust, Tauri v2, SQLite, and React. Data stays on your machine.</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/vupham2k7/pulse-dock/releases">Releases</a>
+          <a href="https://github.com/vupham2k7/pulse-dock/issues">Issues</a>
+          <a href="https://github.com/vupham2k7/pulse-dock/pulls">Pull requests</a>
+          <a href="https://github.com/vupham2k7/pulse-dock">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const buttons = document.querySelectorAll(".seg-btn");
+      const img = document.getElementById("preview-img");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          img.src = btn.dataset.src;
+          img.alt = btn.dataset.alt;
+        });
+      });
+    </script>
+  </body>
+</html>

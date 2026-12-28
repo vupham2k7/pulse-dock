@@ -1,0 +1,289 @@
+/* ============================================================================
+   PulseDock — Semantic Design Tokens
+   Graphite neutrals, one teal accent, one typeface, three UI sizes, no bold.
+   ============================================================================ */
+
+:root,
+[data-theme="gnome-light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-chrome: rgba(244, 244, 245, 0.84);
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --bg-hover: #e4e4e7;
+  --bg-input: #f4f4f5;
+  --bg-popover: #ffffff;
+
+  /* Borders */
+  --border-subtle: rgba(23, 23, 23, 0.07);
+  --border-default: rgba(23, 23, 23, 0.10);
+  --border-strong: rgba(23, 23, 23, 0.18);
+
+  /* Text roles */
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+
+  /* Actions */
+  --action-primary: #0f766e;
+  --action-primary-hover: #115e59;
+  --action-primary-fg: #ffffff;
+  --action-primary-soft: rgba(15, 118, 110, 0.10);
+
+  /* Status */
+  --status-positive: #16a34a;
+  --status-warning: #b45309;
+  --status-warning-soft: rgba(180, 83, 9, 0.10);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.10);
+
+  /* Telemetry categories */
+  --category-study: #2563eb;
+  --category-study-soft: rgba(37, 99, 235, 0.10);
+  --category-code: #0f766e;
+  --category-code-soft: rgba(15, 118, 110, 0.10);
+  --category-other: #71717a;
+  --category-other-soft: rgba(113, 113, 122, 0.12);
+  --category-distraction: var(--status-danger);
+  --category-distraction-soft: var(--status-danger-soft);
+
+  /* Depth */
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 24px;
+  --text-clock: 48px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* Geometry */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 200ms;
+}
+
+[data-theme="gnome-dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-chrome: rgba(15, 15, 16, 0.86);
+  --bg-canvas: #141415;
+  --bg-surface: #19191b;
+  --bg-elevated: #232325;
+  --bg-hover: #2c2c2f;
+  --bg-input: #1e1e20;
+  --bg-popover: #1c1c1e;
+
+  /* Borders */
+  --border-subtle: rgba(237, 237, 237, 0.06);
+  --border-default: rgba(237, 237, 237, 0.09);
+  --border-strong: rgba(237, 237, 237, 0.16);
+
+  /* Text roles */
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+
+  /* Actions */
+  --action-primary: #2dd4bf;
+  --action-primary-hover: #5eead4;
+  --action-primary-fg: #042f2e;
+  --action-primary-soft: rgba(45, 212, 191, 0.14);
+
+  /* Status */
+  --status-positive: #4cc38a;
+  --status-warning: #e5a93b;
+  --status-warning-soft: rgba(229, 169, 59, 0.14);
+  --status-danger: #e5484d;
+  --status-danger-soft: rgba(229, 72, 77, 0.14);
+
+  /* Telemetry categories */
+  --category-study: #60a5fa;
+  --category-study-soft: rgba(96, 165, 250, 0.14);
+  --category-code: #2dd4bf;
+  --category-code-soft: rgba(45, 212, 191, 0.14);
+  --category-other: #85858b;
+  --category-other-soft: rgba(133, 133, 139, 0.16);
+  --category-distraction: var(--status-danger);
+  --category-distraction-soft: var(--status-danger-soft);
+
+  /* Depth */
+  --shadow-surface: none;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="gnome-oled"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-chrome: rgba(9, 9, 10, 0.92);
+  --bg-canvas: #09090a;
+  --bg-surface: #111113;
+  --bg-elevated: #1a1a1d;
+  --bg-hover: #232327;
+  --bg-input: #141417;
+  --bg-popover: #151518;
+
+  /* Borders */
+  --border-subtle: rgba(237, 237, 237, 0.06);
+  --border-default: rgba(237, 237, 237, 0.09);
+  --border-strong: rgba(237, 237, 237, 0.16);
+
+  /* Text roles */
+  --text-primary: #f2f2f2;
+  --text-secondary: #a1a1a6;
+  --text-muted: #82828a;
+
+  /* Actions */
+  --action-primary: #2dd4bf;
+  --action-primary-hover: #5eead4;
+  --action-primary-fg: #042f2e;
+  --action-primary-soft: rgba(45, 212, 191, 0.14);
+
+  /* Status */
+  --status-positive: #4cc38a;
+  --status-warning: #e5a93b;
+  --status-warning-soft: rgba(229, 169, 59, 0.14);
+  --status-danger: #e5484d;
+  --status-danger-soft: rgba(229, 72, 77, 0.14);
+
+  /* Telemetry categories */
+  --category-study: #60a5fa;
+  --category-study-soft: rgba(96, 165, 250, 0.14);
+  --category-code: #2dd4bf;
+  --category-code-soft: rgba(45, 212, 191, 0.14);
+  --category-other: #82828a;
+  --category-other-soft: rgba(130, 130, 138, 0.16);
+  --category-distraction: var(--status-danger);
+  --category-distraction-soft: var(--status-danger-soft);
+
+  /* Depth */
+  --shadow-surface: none;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.56);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+  font-size: var(--text-md);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--status-danger);
+}
+
+select option {
+  background-color: var(--bg-popover);
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--action-primary);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 140, 0.28);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 140, 0.48);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
