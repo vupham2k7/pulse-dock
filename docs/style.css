@@ -238,22 +238,37 @@ button {
   background-color: var(--surface);
 }
 
-/* Word reveal */
-html.js .word-reveal[data-word-reveal]:not(.is-ready) {
-  opacity: 0;
+/* Safe instant-visible heading */
+.word-reveal {
+  opacity: 1;
+  visibility: visible;
 }
 
 .word-reveal__word {
   display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  transition-delay: calc(var(--word-index) * 0.06s);
-}
-
-.word-reveal.is-visible .word-reveal__word {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* Distinct centered chronometer showcase */
+.hero-copy {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-desc {
+  margin-inline: auto;
+}
+
+.hero-actions,
+.hero-meta {
+  justify-content: center;
+}
+
+.preview-wrap {
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
 }
 
 /* Hero */
