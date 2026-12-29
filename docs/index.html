@@ -8,14 +8,14 @@
       name="description"
       content="Local-first Windows focus guard, activity telemetry, dev port manager, and workspace launcher built with Rust and Tauri v2."
     />
-    <meta name="theme-color" content="#0D0F10" id="meta-theme-color" />
+    <meta name="theme-color" content="#0b0e0d" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -34,12 +34,14 @@
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#F5F6F7" : "#0D0F10");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f3f5f4" : "#0b0e0d");
       })();
     </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+
     <header class="header">
       <div class="container header-inner">
         <a href="#top" class="brand">
@@ -66,14 +68,38 @@
           <a href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe" class="btn btn-primary btn-sm">
             Download
           </a>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn btn-secondary btn-sm menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#features">Features</a>
+          <a href="#guide">Quick start</a>
+          <a href="#about">Why</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/vupham2k7/pulse-dock" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </nav>
     </header>
 
     <main id="top" class="pd-main">
       <section class="hero">
         <div class="container">
           <div class="hero-copy">
+            <span class="kicker tabular">Rust · Tauri v2 · SQLite local-only</span>
             <h1 class="hero-title" data-word-reveal>Focus guard, local telemetry, and dev ports for Windows</h1>
             <p class="hero-desc">
               PulseDock blocks distracting windows during focus sessions, logs active app time in a local SQLite database, and manages listening localhost ports from one native desktop app.
@@ -94,9 +120,27 @@
             </div>
           </div>
 
+          <div class="cadence-strip" aria-label="Interactive Focus Guard preset preview">
+            <div class="cadence-presets" role="group" aria-label="Session length">
+              <button type="button" class="cadence-btn" data-mins="25">25m</button>
+              <button type="button" class="cadence-btn is-active" data-mins="50">50m</button>
+              <button type="button" class="cadence-btn" data-mins="90">90m</button>
+            </div>
+            <div class="cadence-readout tabular">
+              <span id="cadence-time">50:00</span>
+              <span class="cadence-sep" aria-hidden="true">·</span>
+              <span id="cadence-note">Logs switches in Soft mode; minimizes matches in Hard mode</span>
+            </div>
+            <div class="cadence-modes" role="group" aria-label="Enforcement mode">
+              <button type="button" class="enforce-btn is-active" data-enforce="soft">Soft</button>
+              <button type="button" class="enforce-btn" data-enforce="hard">Hard</button>
+            </div>
+          </div>
+
           <div class="preview-wrap">
             <div class="preview-bar">
               <div class="seg" role="tablist" aria-label="Application views">
+                <span class="seg-indicator" aria-hidden="true"></span>
                 <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-dark="assets/screen-focus.png" data-light="assets/screen-focus-light.png" data-alt="PulseDock Focus view">Focus</button>
                 <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dark="assets/screen-telemetry.png" data-light="assets/screen-telemetry-light.png" data-alt="PulseDock Telemetry view">Telemetry</button>
                 <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dark="assets/screen-ports.png" data-light="assets/screen-ports-light.png" data-alt="PulseDock Ports view">Ports</button>
@@ -123,7 +167,7 @@
         <div class="container">
           <div class="feature-row">
             <div>
-              <span class="kicker">01 / Telemetry</span>
+              <span class="kicker tabular">01 / Telemetry</span>
               <h2 class="feature-title">Local-only activity telemetry</h2>
               <p class="feature-desc">
                 Tracks open applications and matched workspaces every second inside a local SQLite database. Tracking pauses automatically after two minutes of idle time, and exports a clean Markdown summary to your clipboard.
@@ -136,7 +180,7 @@
 
           <div class="feature-row reverse">
             <div>
-              <span class="kicker">02 / Ports</span>
+              <span class="kicker tabular">02 / Ports</span>
               <h2 class="feature-title">Live local dev ports</h2>
               <p class="feature-desc">
                 Inspects TCP listening ports every four seconds with memory usage and process names. Open any localhost port in your browser or terminate stuck dev servers with protected system process filtering.
@@ -149,7 +193,7 @@
 
           <div class="feature-row">
             <div>
-              <span class="kicker">03 / Widget</span>
+              <span class="kicker tabular">03 / Widget</span>
               <h2 class="feature-title">Compact desktop widget</h2>
               <p class="feature-desc">
                 Pin a quiet status window on top of your desk to watch your active focus countdown, top apps, and matched workspaces in real time without switching back to the main app.
@@ -171,22 +215,22 @@
 
           <div class="guide-grid">
             <div class="guide-card">
-              <span class="guide-num">01</span>
+              <span class="guide-num tabular">01</span>
               <h3 class="guide-title">Install or run portable</h3>
               <p class="guide-desc">Run PulseDock_0.1.0_x64-setup.exe for a per-user Windows install, or download pulse-dock.exe directly.</p>
             </div>
             <div class="guide-card">
-              <span class="guide-num">02</span>
+              <span class="guide-num tabular">02</span>
               <h3 class="guide-title">Capture a workspace</h3>
               <p class="guide-desc">Arrange your project windows, press Ctrl+Alt+S, pick the windows to include, and save them as a one-click launcher.</p>
             </div>
             <div class="guide-card">
-              <span class="guide-num">03</span>
+              <span class="guide-num tabular">03</span>
               <h3 class="guide-title">Start Focus Guard</h3>
               <p class="guide-desc">Pick 25m, 50m, or 90m. Soft mode logs distractions; Hard mode minimizes matching windows automatically.</p>
             </div>
             <div class="guide-card">
-              <span class="guide-num">04</span>
+              <span class="guide-num tabular">04</span>
               <h3 class="guide-title">Inspect ports and telemetry</h3>
               <p class="guide-desc">Switch to Telemetry for daily or 7-day breakdowns, and Ports to open or terminate local development servers.</p>
             </div>
@@ -295,106 +339,6 @@
       </div>
     </footer>
 
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var toggle = document.getElementById("theme-toggle");
-        var meta = document.getElementById("meta-theme-color");
-        var previewImg = document.getElementById("preview-img");
-        var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
-        var themeShots = Array.prototype.slice.call(document.querySelectorAll(".theme-shot"));
-
-        function applyTheme(theme) {
-          var isLight = theme === "light";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-          try {
-            localStorage.setItem("pulsedock_site_theme", theme);
-          } catch (e) {}
-          if (meta) meta.setAttribute("content", isLight ? "#F5F6F7" : "#0D0F10");
-          if (toggle) {
-            toggle.textContent = isLight ? "Dark" : "Light";
-            toggle.setAttribute("aria-pressed", String(isLight));
-          }
-          themeShots.forEach(function (img) {
-            var next = img.getAttribute(isLight ? "data-light" : "data-dark");
-            if (next) img.setAttribute("src", next);
-          });
-          var activeBtn = document.querySelector(".seg-btn.is-active");
-          if (activeBtn && previewImg) {
-            var nextPreview = activeBtn.getAttribute(isLight ? "data-light" : "data-dark");
-            if (nextPreview) previewImg.setAttribute("src", nextPreview);
-          }
-        }
-
-        applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
-
-        if (toggle) {
-          toggle.addEventListener("click", function () {
-            applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
-          });
-        }
-
-        tabButtons.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            tabButtons.forEach(function (b) {
-              b.classList.remove("is-active");
-              b.setAttribute("aria-selected", "false");
-            });
-            btn.classList.add("is-active");
-            btn.setAttribute("aria-selected", "true");
-            var isLight = root.getAttribute("data-theme") === "light";
-            previewImg.setAttribute("src", btn.getAttribute(isLight ? "data-light" : "data-dark"));
-            previewImg.setAttribute("alt", btn.getAttribute("data-alt"));
-          });
-        });
-
-        function splitWordReveal(el) {
-          if (el.dataset.wordRevealReady === "true") return;
-          var text = el.textContent || "";
-          var parts = text.split(/(\s+)/);
-          var idx = 0;
-          el.textContent = "";
-          el.setAttribute("aria-label", text.trim());
-          parts.forEach(function (part) {
-            if (!part.trim()) {
-              el.appendChild(document.createTextNode(part));
-              return;
-            }
-            var s = document.createElement("span");
-            s.className = "word-reveal__word";
-            s.setAttribute("aria-hidden", "true");
-            s.style.setProperty("--word-index", idx++);
-            s.textContent = part;
-            el.appendChild(s);
-          });
-          el.dataset.wordRevealReady = "true";
-          el.classList.add("is-ready");
-        }
-
-        var reveals = Array.prototype.slice.call(document.querySelectorAll("[data-word-reveal]"));
-        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduce || !("IntersectionObserver" in window)) {
-          reveals.forEach(function (el) {
-            el.classList.add("is-ready", "is-visible");
-          });
-        } else {
-          var io = new IntersectionObserver(
-            function (entries, obs) {
-              entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                e.target.classList.add("is-visible");
-                obs.unobserve(e.target);
-              });
-            },
-            { threshold: 0.15 }
-          );
-          reveals.forEach(function (el) {
-            splitWordReveal(el);
-            io.observe(el);
-          });
-        }
-      })();
-    </script>
+    <script src="app.js"></script>
   </body>
 </html>
