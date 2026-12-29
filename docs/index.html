@@ -3,22 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PulseDock</title>
+    <title>PulseDock — Focus Guard, Telemetry &amp; Dev Ports</title>
     <meta
       name="description"
       content="Local-first Windows focus guard, activity telemetry, dev port manager, and workspace launcher built with Rust and Tauri v2."
     />
-    <meta name="theme-color" content="#141415" id="meta-theme-color" />
+    <meta name="theme-color" content="#0D0F10" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
+        document.documentElement.classList.add("js");
         var saved = null;
         try {
           saved = localStorage.getItem("pulsedock_site_theme");
@@ -30,15 +31,16 @@
               ? "light"
               : "dark";
         document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#141415");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#F5F6F7" : "#0D0F10");
       })();
     </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="header">
-      <div class="wrap header-inner">
+      <div class="container header-inner">
         <a href="#top" class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -50,53 +52,42 @@
 
         <nav class="nav" aria-label="Primary">
           <a href="#features" class="nav-link">Features</a>
-          <a href="#guide" class="nav-link">Guide</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="https://github.com/vupham2k7/pulse-dock" class="nav-link">GitHub</a>
+          <a href="#guide" class="nav-link">Quick start</a>
+          <a href="#about" class="nav-link">Why</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="https://github.com/vupham2k7/pulse-dock" class="nav-link" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
 
         <div class="header-actions">
-          <button
-            type="button"
-            id="theme-toggle"
-            class="btn btn-sm theme-btn"
-            aria-label="Switch color theme"
-          >
+          <button type="button" id="theme-toggle" class="btn btn-secondary btn-sm" aria-label="Switch color theme" aria-pressed="false">
             Light
           </button>
-          <a
-            href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe"
-            class="btn btn-primary btn-sm"
-          >
+          <a href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe" class="btn btn-primary btn-sm">
             Download
           </a>
         </div>
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="wrap">
+    <main id="top" class="container-lines">
+      <section class="hero corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
           <div class="hero-copy">
-            <h1 class="hero-title">Focus guard, local telemetry, and dev ports for Windows</h1>
+            <h1 class="hero-title" data-word-reveal>Focus guard, local telemetry, and dev ports for Windows</h1>
             <p class="hero-desc">
               PulseDock blocks distracting windows during focus sessions, logs active app time in a local SQLite database, and manages listening localhost ports from one native desktop app.
             </p>
             <div class="hero-actions">
-              <a
-                href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe"
-                class="btn btn-primary"
-              >
+              <a href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe" class="btn btn-primary">
                 Download for Windows
               </a>
-              <a
-                href="https://github.com/vupham2k7/pulse-dock"
-                class="btn"
-              >
+              <a href="https://github.com/vupham2k7/pulse-dock" class="btn btn-secondary" target="_blank" rel="noreferrer">
                 Star on GitHub
               </a>
             </div>
-            <div class="hero-meta">
+            <div class="hero-meta tabular">
               <span>Windows 10/11 x64</span>
               <span>v0.1.0</span>
               <span>MIT License</span>
@@ -107,40 +98,12 @@
           <div class="preview-wrap">
             <div class="preview-bar">
               <div class="seg" role="tablist" aria-label="Application views">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  class="seg-btn active"
-                  data-dark="assets/screen-focus.png"
-                  data-light="assets/screen-focus-light.png"
-                  data-alt="PulseDock Focus view"
-                >
-                  Focus
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  class="seg-btn"
-                  data-dark="assets/screen-telemetry.png"
-                  data-light="assets/screen-telemetry-light.png"
-                  data-alt="PulseDock Telemetry view"
-                >
-                  Telemetry
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  class="seg-btn"
-                  data-dark="assets/screen-ports.png"
-                  data-light="assets/screen-ports-light.png"
-                  data-alt="PulseDock Ports view"
-                >
-                  Ports
-                </button>
+                <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-dark="assets/screen-focus.png" data-light="assets/screen-focus-light.png" data-alt="PulseDock Focus view">Focus</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dark="assets/screen-telemetry.png" data-light="assets/screen-telemetry-light.png" data-alt="PulseDock Telemetry view">Telemetry</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dark="assets/screen-ports.png" data-light="assets/screen-ports-light.png" data-alt="PulseDock Ports view">Ports</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dark="assets/screen-widget.png" data-light="assets/screen-widget-light.png" data-alt="PulseDock compact desktop widget">Widget</button>
               </div>
+              <span class="preview-hint">Syncs with page theme</span>
             </div>
             <div class="preview-frame">
               <img
@@ -157,76 +120,60 @@
         </div>
       </section>
 
-      <section id="features" class="section">
-        <div class="wrap">
+      <section id="features" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
           <div class="feature-row">
             <div>
+              <span class="kicker">01 / Telemetry</span>
               <h2 class="feature-title">Local-only activity telemetry</h2>
               <p class="feature-desc">
                 Tracks open applications and matched workspaces every second inside a local SQLite database. Tracking pauses automatically after two minutes of idle time, and exports a clean Markdown summary to your clipboard.
               </p>
             </div>
             <div class="feature-media">
-              <img
-                class="theme-shot"
-                src="assets/screen-telemetry.png"
-                data-dark="assets/screen-telemetry.png"
-                data-light="assets/screen-telemetry-light.png"
-                alt="PulseDock Telemetry view showing deep work score and top applications"
-                width="1920"
-                height="1280"
-                loading="lazy"
-              />
+              <img class="theme-shot" src="assets/screen-telemetry.png" data-dark="assets/screen-telemetry.png" data-light="assets/screen-telemetry-light.png" alt="PulseDock Telemetry view showing deep work score and top applications" width="1920" height="1280" loading="lazy" />
             </div>
           </div>
 
           <div class="feature-row reverse">
             <div>
+              <span class="kicker">02 / Ports</span>
               <h2 class="feature-title">Live local dev ports</h2>
               <p class="feature-desc">
                 Inspects TCP listening ports every four seconds with memory usage and process names. Open any localhost port in your browser or terminate stuck dev servers with protected system process filtering.
               </p>
             </div>
             <div class="feature-media">
-              <img
-                class="theme-shot"
-                src="assets/screen-ports.png"
-                data-dark="assets/screen-ports.png"
-                data-light="assets/screen-ports-light.png"
-                alt="PulseDock Ports view listing active local dev ports"
-                width="1920"
-                height="1280"
-                loading="lazy"
-              />
+              <img class="theme-shot" src="assets/screen-ports.png" data-dark="assets/screen-ports.png" data-light="assets/screen-ports-light.png" alt="PulseDock Ports view listing active local dev ports" width="1920" height="1280" loading="lazy" />
             </div>
           </div>
 
           <div class="feature-row">
             <div>
+              <span class="kicker">03 / Widget</span>
               <h2 class="feature-title">Compact desktop widget</h2>
               <p class="feature-desc">
                 Pin a quiet status window on top of your desk to watch your active focus countdown, top apps, and matched workspaces in real time without switching back to the main app.
               </p>
             </div>
             <div class="feature-media widget-media">
-              <img
-                class="theme-shot"
-                src="assets/screen-widget.png"
-                data-dark="assets/screen-widget.png"
-                data-light="assets/screen-widget-light.png"
-                alt="PulseDock compact desktop widget"
-                width="1040"
-                height="960"
-                loading="lazy"
-              />
+              <img class="theme-shot" src="assets/screen-widget.png" data-dark="assets/screen-widget.png" data-light="assets/screen-widget-light.png" alt="PulseDock compact desktop widget" width="1040" height="960" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="guide" class="section">
-        <div class="wrap">
-          <h2 class="section-heading">Quick start</h2>
+      <section id="guide" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Quick start</span>
+            <h2 class="section-title">Up and running in four steps</h2>
+          </div>
+
           <div class="guide-grid">
             <div class="guide-card">
               <span class="guide-num">01</span>
@@ -260,9 +207,15 @@
         </div>
       </section>
 
-      <section id="about" class="section">
-        <div class="wrap">
-          <h2 class="section-heading">Why I built this</h2>
+      <section id="about" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Background</span>
+            <h2 class="section-title">Why I built this</h2>
+          </div>
+
           <div class="story-grid">
             <div class="story-card">
               <p class="story-text">
@@ -290,26 +243,63 @@
                 Building local-first desktop utilities, study tools, and fast Rust-backed interfaces without accounts, cloud lock-in, or bloated runtime overhead.
               </p>
               <div class="author-actions">
-                <a href="https://github.com/vupham2k7" class="btn btn-sm">GitHub profile</a>
-                <a href="https://github.com/vupham2k7/pulse-dock/issues" class="btn btn-sm">Open an issue</a>
+                <a href="https://vupham2k7.github.io/" class="btn btn-secondary btn-sm" target="_blank" rel="noreferrer">Portfolio</a>
+                <a href="https://github.com/vupham2k7/pulse-dock/issues" class="btn btn-secondary btn-sm" target="_blank" rel="noreferrer">Open an issue</a>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <section id="faq" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">FAQ</span>
+            <h2 class="section-title">Common questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does any telemetry leave my computer?</summary>
+              <p>No. Window titles, active times, and focus session logs are written exclusively to a local SQLite database on your machine. There are no accounts or cloud sync endpoints.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do Soft mode and Hard mode differ?</summary>
+              <p>Soft mode records distracted foreground switches for your post-session review without interrupting you. Hard mode actively minimizes windows matching your block list while the timer is running.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I accidentally kill a critical Windows process from Ports?</summary>
+              <p>PulseDock applies a protected system process filter so core OS services cannot be terminated from the dev port view.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Should I grab the installer or the portable exe?</summary>
+              <p>Use PulseDock_0.1.0_x64-setup.exe for a standard per-user install with shortcuts, or pulse-dock.exe if you prefer a standalone executable you can move anywhere.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container cta-inner">
+          <div>
+            <h2 class="cta-title">Keep focus, telemetry, and ports in one window</h2>
+            <p class="cta-sub">MIT licensed. Windows 10/11 (x64). Local SQLite only.</p>
+          </div>
+          <a href="https://github.com/vupham2k7/pulse-dock/releases/latest/download/PulseDock_0.1.0_x64-setup.exe" class="btn btn-primary">Download PulseDock</a>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-inner">
-        <div class="footer-meta">
-          <span>PulseDock is open source under the MIT License.</span>
-          <span>Built by Vu Pham (@vupham2k7). Data stays on your machine.</span>
-        </div>
+      <div class="container footer-inner">
+        <span>PulseDock · MIT License · Built by Vu Pham (@vupham2k7)</span>
         <div class="footer-links">
-          <a href="https://github.com/vupham2k7/pulse-dock/releases">Releases</a>
-          <a href="https://github.com/vupham2k7/pulse-dock/issues">Issues</a>
-          <a href="https://github.com/vupham2k7/pulse-dock/pulls">Pull requests</a>
-          <a href="https://github.com/vupham2k7">Portfolio</a>
+          <a href="https://vupham2k7.github.io/" target="_blank" rel="noreferrer">Portfolio</a>
+          <a href="https://github.com/vupham2k7/pulse-dock/releases" target="_blank" rel="noreferrer">Releases</a>
+          <a href="https://github.com/vupham2k7/pulse-dock/issues" target="_blank" rel="noreferrer">Issues</a>
+          <a href="https://github.com/vupham2k7/pulse-dock/pulls" target="_blank" rel="noreferrer">Pull requests</a>
         </div>
       </div>
     </footer>
@@ -320,25 +310,28 @@
         var toggle = document.getElementById("theme-toggle");
         var meta = document.getElementById("meta-theme-color");
         var previewImg = document.getElementById("preview-img");
-        var tabButtons = document.querySelectorAll(".seg-btn");
-        var themeShots = document.querySelectorAll(".theme-shot");
+        var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+        var themeShots = Array.prototype.slice.call(document.querySelectorAll(".theme-shot"));
 
         function applyTheme(theme) {
+          var isLight = theme === "light";
           root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
           try {
             localStorage.setItem("pulsedock_site_theme", theme);
           } catch (e) {}
-          if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#141415");
-          if (toggle) toggle.textContent = theme === "light" ? "Dark" : "Light";
-
+          if (meta) meta.setAttribute("content", isLight ? "#F5F6F7" : "#0D0F10");
+          if (toggle) {
+            toggle.textContent = isLight ? "Dark" : "Light";
+            toggle.setAttribute("aria-pressed", String(isLight));
+          }
           themeShots.forEach(function (img) {
-            var next = img.getAttribute(theme === "light" ? "data-light" : "data-dark");
+            var next = img.getAttribute(isLight ? "data-light" : "data-dark");
             if (next) img.setAttribute("src", next);
           });
-
-          var activeBtn = document.querySelector(".seg-btn.active");
+          var activeBtn = document.querySelector(".seg-btn.is-active");
           if (activeBtn && previewImg) {
-            var nextPreview = activeBtn.getAttribute(theme === "light" ? "data-light" : "data-dark");
+            var nextPreview = activeBtn.getAttribute(isLight ? "data-light" : "data-dark");
             if (nextPreview) previewImg.setAttribute("src", nextPreview);
           }
         }
@@ -347,24 +340,69 @@
 
         if (toggle) {
           toggle.addEventListener("click", function () {
-            var current = root.getAttribute("data-theme");
-            applyTheme(current === "light" ? "dark" : "light");
+            applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
           });
         }
 
         tabButtons.forEach(function (btn) {
           btn.addEventListener("click", function () {
             tabButtons.forEach(function (b) {
-              b.classList.remove("active");
+              b.classList.remove("is-active");
               b.setAttribute("aria-selected", "false");
             });
-            btn.classList.add("active");
+            btn.classList.add("is-active");
             btn.setAttribute("aria-selected", "true");
-            var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-            previewImg.setAttribute("src", btn.getAttribute(theme === "light" ? "data-light" : "data-dark"));
+            var isLight = root.getAttribute("data-theme") === "light";
+            previewImg.setAttribute("src", btn.getAttribute(isLight ? "data-light" : "data-dark"));
             previewImg.setAttribute("alt", btn.getAttribute("data-alt"));
           });
         });
+
+        function splitWordReveal(el) {
+          if (el.dataset.wordRevealReady === "true") return;
+          var text = el.textContent || "";
+          var parts = text.split(/(\s+)/);
+          var idx = 0;
+          el.textContent = "";
+          el.setAttribute("aria-label", text.trim());
+          parts.forEach(function (part) {
+            if (!part.trim()) {
+              el.appendChild(document.createTextNode(part));
+              return;
+            }
+            var s = document.createElement("span");
+            s.className = "word-reveal__word";
+            s.setAttribute("aria-hidden", "true");
+            s.style.setProperty("--word-index", idx++);
+            s.textContent = part;
+            el.appendChild(s);
+          });
+          el.dataset.wordRevealReady = "true";
+          el.classList.add("is-ready");
+        }
+
+        var reveals = Array.prototype.slice.call(document.querySelectorAll("[data-word-reveal]"));
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) {
+          reveals.forEach(function (el) {
+            el.classList.add("is-ready", "is-visible");
+          });
+        } else {
+          var io = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add("is-visible");
+                obs.unobserve(e.target);
+              });
+            },
+            { threshold: 0.15 }
+          );
+          reveals.forEach(function (el) {
+            splitWordReveal(el);
+            io.observe(el);
+          });
+        }
       })();
     </script>
   </body>
